@@ -1,4 +1,4 @@
-//! The bot ABI of Duel: everything a bot and the host agree on. `docs/ABI.md` explains it; this file is the
+//! The bot ABI of Duel: everything a bot and the host agree on. ABI.md (in the docs) explains it; this file is the
 //! source of truth, and the C++ and Python SDKs mirror it.
 //!
 //! A bot is a wasm module that imports its host calls from module `IMPORT_MODULE`. Every call takes `i32`
@@ -16,7 +16,8 @@
 //! | `act(action) -> i32` | `FUEL_ACT` | choose this turn's action (`A_*`); the last accepted call of a turn counts |
 //!
 //! A record call writes at most `cap` bytes: a bot built against a shorter, older record reads the prefix it
-//! knows. Changes to this file are additive: new fields go at the end of a record, new ids after the last.
+//! knows. From the first release, changes to this file are additive: new fields go at the end of a record, new
+//! ids after the last. Before it there are no participants' bots to keep working, so it changes freely.
 #![cfg_attr(not(feature = "host"), no_std)]
 
 pub const ABI_VERSION: u32 = 1;
@@ -175,7 +176,7 @@ pub struct TurnRecord {
     pub opponent_pos: i32,
 }
 
-/// Every number of the game, as `rules/duel.toml` sets it. Costs and damage are indexed by action id.
+/// Every number of the game, as the ruleset sets it (`ibc rules` prints them). Costs and damage are indexed by action id.
 #[repr(C)]
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Rules {
