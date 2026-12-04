@@ -1,0 +1,12 @@
+[package]
+name = "ibc-abi"
+version = "0.2.0"
+edition = "2021"
+license = "MIT"
+description = "The bot ABI of Duel: actions, outcome flags, records, error codes, fuel prices, the Host trait."
+
+[features]
+default = []
+host = []
+
+[workspace]

@@ -1,0 +1,9 @@
+# Written by `ibc init` and by builds; `ibc init` recreates sdk/ from the ibc binary.
+.ibc/
+target/
+out/
+*.wasm
+# Downloaded by setup.sh for this machine.
+/sdk/bin/
+# Committed with the workspace: the replay viewer (whose engine is a .wasm).
+!/sdk/viewer/**
